@@ -1,0 +1,18 @@
+<div class="options" role="radiogroup" aria-label="Game mode">
+  @for (option of options; track option.value) {
+    <label class="option">
+      <input
+        type="radio"
+        name="game-mode"
+        [value]="option.value"
+        [checked]="mode() === option.value"
+        [attr.aria-disabled]="disabled() || null"
+        (click)="select($event, option.value)"
+      />
+      <span class="label">{{ option.label }}</span>
+    </label>
+  }
+</div>
+@if (mode() === 'VsComputer') {
+  <p class="hint">You are X, the computer is O.</p>
+}

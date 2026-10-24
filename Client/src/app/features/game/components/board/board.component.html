@@ -1,0 +1,16 @@
+<div class="board" role="group" aria-label="Tic Tac Toe board">
+  @for (square of squares(); track square.index) {
+    <button
+      type="button"
+      class="cell"
+      [class.x]="square.value === 'X'"
+      [class.o]="square.value === 'O'"
+      [class.winning]="square.isWinning"
+      [disabled]="square.isDisabled"
+      [attr.aria-label]="square.label"
+      (click)="cellSelected.emit(square.index)"
+    >
+      <span class="mark" aria-hidden="true">{{ square.value }}</span>
+    </button>
+  }
+</div>

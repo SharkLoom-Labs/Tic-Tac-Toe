@@ -1,0 +1,4 @@
+<div class="status" [class.won]="status() === 'Won'" [class.draw]="status() === 'Draw'">
+  <p class="text" role="status" aria-live="polite">{{ text() }}</p>
+  <p class="mode">Mode: {{ modeLabel() }}</p>
+</div>

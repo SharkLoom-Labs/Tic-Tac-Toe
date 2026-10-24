@@ -1,0 +1,35 @@
+<section class="history" aria-labelledby="history-title">
+  <h2 id="history-title" class="title">Move History</h2>
+  @if (moves().length === 0) {
+    <p class="empty">No moves yet.</p>
+  } @else {
+    <div #scroller class="scroller" role="region" aria-label="Moves played" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Move</th>
+            <th scope="col">Player</th>
+            <th scope="col">Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (move of moves(); track move.moveNumber) {
+            <tr>
+              <td>{{ move.moveNumber }}</td>
+              <td>
+                <span
+                  class="player"
+                  [class.x]="move.player === 'X'"
+                  [class.o]="move.player === 'O'"
+                >
+                  {{ move.player }}
+                </span>
+              </td>
+              <td>Row {{ move.row }}, Column {{ move.column }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

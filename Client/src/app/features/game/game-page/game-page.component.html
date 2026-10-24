@@ -1,0 +1,40 @@
+@if (store.error(); as message) {
+  <app-error-banner
+    class="banner"
+    [message]="message"
+    [retryable]="!store.game() && !store.loading()"
+    (dismiss)="store.dismissError()"
+    (retry)="retry()"
+  />
+}
+
+@if (store.game(); as game) {
+  <div class="layout">
+    <div class="panel">
+      <app-mode-selector
+        [mode]="game.mode"
+        [disabled]="store.pending()"
+        (modeChange)="store.startNew($event)"
+      />
+      <app-game-status [text]="store.statusText()" [status]="game.status" [mode]="game.mode" />
+      <app-board [cells]="store.cells()" (cellSelected)="store.play($event)" />
+      <app-game-controls
+        [canUndo]="store.canUndo()"
+        [busy]="store.pending()"
+        (undo)="store.undo()"
+        (resetGame)="store.resetGame()"
+        (resetScoreboard)="store.resetScoreboard()"
+      />
+    </div>
+    <div class="side">
+      <div class="panel">
+        <app-scoreboard [scoreboard]="store.scoreboard()" />
+      </div>
+      <div class="panel">
+        <app-move-history [moves]="game.moves" />
+      </div>
+    </div>
+  </div>
+} @else if (store.loading()) {
+  <p class="loading" role="status">Loading game…</p>
+}

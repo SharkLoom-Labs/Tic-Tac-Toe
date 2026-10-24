@@ -1,0 +1,90 @@
+### Tic Tac Toe API - runnable examples for the REST contract.
+### Works with the VS Code "REST Client" extension, Visual Studio and JetBrains HTTP clients.
+### Start the API first:  dotnet run --project Api/src/TicTacToe.Api   (listens on http://localhost:5080)
+
+@baseUrl = http://localhost:5080
+
+### ---------------------------------------------------------------- Games
+
+### Create a two-player game (the body is optional; the mode defaults to TwoPlayer)
+# @name createGame
+POST {{baseUrl}}/api/games
+Content-Type: application/json
+
+{ "mode": "TwoPlayer" }
+
+### Create a game against the computer (human = X, computer = O)
+# @name createComputerGame
+POST {{baseUrl}}/api/games
+Content-Type: application/json
+
+{ "mode": "VsComputer" }
+
+### Get the current state of the game created above
+GET {{baseUrl}}/api/games/{{createGame.response.body.$.id}}
+
+### Play a move: X on the center cell (cellIndex 0-8, row by row)
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "X", "cellIndex": 4 }
+
+### Play a move: O on the top-left cell
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "O", "cellIndex": 0 }
+
+### Computer mode: the response already contains the computer's answer
+POST {{baseUrl}}/api/games/{{createComputerGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "X", "cellIndex": 0 }
+
+### Undo (two-player: last move; computer mode: computer's move + the human move before it)
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/undo
+
+### Reset the game (same id and mode, empty board, X to play, scoreboard untouched)
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/reset
+
+### ---------------------------------------------------------------- Rejected requests
+
+### 409 CELL_OCCUPIED - the cell is already taken (play cell 4 twice)
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "O", "cellIndex": 4 }
+
+### 400 CELL_OUT_OF_RANGE - the cell is outside the board
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "X", "cellIndex": 9 }
+
+### 409 NOT_YOUR_TURN - the wrong player moves
+POST {{baseUrl}}/api/games/{{createComputerGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "O", "cellIndex": 8 }
+
+### 400 INVALID_REQUEST - missing or invalid fields
+POST {{baseUrl}}/api/games/{{createGame.response.body.$.id}}/moves
+Content-Type: application/json
+
+{ "player": "Z" }
+
+### 404 GAME_NOT_FOUND
+GET {{baseUrl}}/api/games/00000000-0000-0000-0000-000000000000
+
+### ---------------------------------------------------------------- Scoreboard
+
+### Get the scoreboard
+GET {{baseUrl}}/api/scoreboard
+
+### Reset the scoreboard
+POST {{baseUrl}}/api/scoreboard/reset
+
+### ---------------------------------------------------------------- Documentation
+
+### OpenAPI document (Development environment only)
+GET {{baseUrl}}/openapi/v1.json

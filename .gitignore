@@ -1,0 +1,30 @@
+# OS / Office
+.DS_Store
+Thumbs.db
+~$*
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# .NET build output
+bin/
+obj/
+TestResults/
+*.log
+
+# Local SQLite database (created at API startup)
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+npm-debug.log*

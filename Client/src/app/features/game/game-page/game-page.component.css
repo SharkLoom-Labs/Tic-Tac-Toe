@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.banner {
+  margin-bottom: 1.25rem;
+}
+
+.layout,
+.side {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.side {
+  align-content: start;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.loading {
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.75rem;
+  }
+}

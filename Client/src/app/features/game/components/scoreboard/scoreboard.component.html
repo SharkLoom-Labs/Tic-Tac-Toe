@@ -1,0 +1,11 @@
+<section class="scoreboard" aria-labelledby="scoreboard-title">
+  <h2 id="scoreboard-title" class="title">Scoreboard</h2>
+  <dl class="tiles">
+    @for (tile of tiles(); track tile.kind) {
+      <div class="tile" [class]="tile.kind">
+        <dt class="label">{{ tile.label }}</dt>
+        <dd class="value">{{ tile.value }}</dd>
+      </div>
+    }
+  </dl>
+</section>
