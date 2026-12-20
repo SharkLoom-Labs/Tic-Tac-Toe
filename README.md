@@ -4,17 +4,50 @@ A browser-based Tic Tac Toe game with an **Angular** frontend and an **ASP.NET C
 
 ```
 Tic-Tac-Toe/
-├── Api/                           ASP.NET Core backend (.NET 10)
-│   ├── TicTacToe.sln, global.json, Directory.Build.props, dotnet-tools.json (dotnet-ef)
-│   ├── http/tictactoe.http        runnable request examples for every endpoint
+├── README.md                         Project guide, setup, API contract and design notes
+├── Api/                              ASP.NET Core backend (.NET 10)
+│   ├── TicTacToe.sln                 Solution containing API and tests
+│   ├── global.json                   .NET SDK selection
+│   ├── Directory.Build.props         Shared build settings
+│   ├── dotnet-tools.json             Local tools, including dotnet-ef
+│   ├── http/
+│   │   └── tictactoe.http             Runnable API request examples
 │   ├── src/TicTacToe.Api/
-│   │   ├── Domain/                pure game rules (no EF Core / ASP.NET dependencies)
-│   │   ├── Persistence/           EF Core DbContext, entity configurations, Migrations/
-│   │   ├── Services/              GameService, ScoreboardService
-│   │   ├── Controllers/  Contracts/  Infrastructure/   REST layer, DTOs, error handling
-│   └── tests/TicTacToe.Api.Tests/ xUnit: Domain/ (unit) and Api/ (HTTP integration)
-├── Client/                        Angular 21 frontend (see Client/README.md)
-└── README.md
+│   │   ├── Program.cs                Service registration and app startup
+│   │   ├── appsettings*.json         API and environment configuration
+│   │   ├── Contracts/                Request/response DTOs and response mapping
+│   │   ├── Controllers/              Games and scoreboard REST endpoints
+│   │   ├── Domain/                   Board, game rules, moves and computer strategy
+│   │   ├── Infrastructure/           API exception and problem-details handling
+│   │   ├── Persistence/
+│   │   │   ├── Configurations/       EF Core entity mappings and constraints
+│   │   │   └── Migrations/           SQLite schema migrations
+│   │   ├── Services/                 Game and scoreboard application services
+│   │   └── App_Data/                 Local SQLite database
+│   └── tests/TicTacToe.Api.Tests/
+│       ├── Api/                      HTTP integration and contract tests
+│       └── Domain/                   Game-rule and computer-player unit tests
+└── Client/                           Angular 21 frontend (see Client/README.md)
+    ├── package.json                  Frontend dependencies and scripts
+    ├── angular.json                  Angular CLI configuration
+    ├── proxy.conf.json               Development proxy to the API
+    ├── public/                       Static public assets
+    └── src/
+        ├── main.ts                   Browser application entry point
+        ├── styles.css                Global styles
+        └── app/
+            ├── app.component.*       Root component and its tests
+            ├── app.config.ts         Router and HTTP providers
+            ├── app.routes.ts         Game route configuration
+            ├── core/
+            │   ├── api/              Games and scoreboard HTTP clients
+            │   ├── http/             Problem-details error interceptor
+            │   └── models/           Shared game and API types
+            ├── features/game/
+            │   ├── game.store.ts     Reactive game state and API orchestration
+            │   ├── game-page/        Page component coordinating route and store
+            │   └── components/       Board, controls, status, history and scoreboard UI
+            └── testing/              Shared test data and HTTP test helpers
 ```
 
 **Quick start** (two terminals, from the repository root):
